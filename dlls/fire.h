@@ -21,13 +21,13 @@ public:
 	int heat;
 
 private:
-	const void SpawnParticles(int size);
-	void DealDamage(float size);
+	const void SpawnParticles();
+	void DealDamage();
 	
 	bool CheckWallStick(Vector pos);
 
 	bool SpreadVertical();
-	bool SpreadNormal():
+	bool SpreadNormal();
 	
 	bool CheckFall();
 };

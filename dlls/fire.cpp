@@ -242,14 +242,14 @@ void CFireManager::FireExplosion(Vector pos, int radius, int heat)
 
 void CFireVoxel::Think()
 {
-	if (!heat)
+	if (heat <= 0)
 		return;
 
 	thinktime = gpGlobals->time + 0.125;
 
-	SpawnParticles(sv_firesize.value*0.66);
+	SpawnParticles();
 	
-	DealDamage(sv_firesize.value); 
+	DealDamage(); 
 
 	if (activeCheckTime > 0 && activeCheckTime <= gpGlobals->time)
 	{	
@@ -262,8 +262,8 @@ void CFireVoxel::Think()
 	}
 
 	// don't run spread code while falling
-	//if (CheckFall())
-		//return;
+	if (CheckFall())
+		return;
 
 	heat -= 1;
 
@@ -355,8 +355,6 @@ bool CFireVoxel::SpreadVertical()
 		if (CheckWallStick(up))
 		{
 			FireManager->AddFire(up, 150);
-			UTIL_DebugPoint(up, Vector(0, 0, 255));
-			UTIL_DebugPoint(origin, Vector(0, 255, 255));
 			return true;
 		}
 	}
@@ -373,8 +371,9 @@ bool CFireVoxel::SpreadVertical()
 	return false;
 }
 
-void FireRadiusDamage2(Vector vecSrc, float flDamage, float flRadius)
+bool FireRadiusDamage2(Vector vecSrc, float flDamage, float flRadius)
 {
+	bool didHit = false;
 	CBaseEntity* pEntity = NULL;
 	TraceResult tr;
 	Vector vecSpot;
@@ -387,42 +386,50 @@ void FireRadiusDamage2(Vector vecSrc, float flDamage, float flRadius)
 
 		if (pEntity->pev->takedamage != DAMAGE_NO)
 		{
-			if (pEntity->pev->deadflag == DEAD_NO && pEntity->pev->waterlevel == 0)
-				pEntity->pev->iuser4 += 33;
+			//if (pEntity->pev->deadflag == DEAD_NO && pEntity->pev->waterlevel == 0)
+				//pEntity->pev->iuser4 += 33;
 
 			pEntity->TakeDamage(FireManager->pev, FireManager->pev, flDamage, DMG_BURN);
+			didHit = true;
 		}
 	}
+
+	return didHit;
 }
 
-void CFireVoxel::DealDamage(float size)
+void CFireVoxel::DealDamage()
 {
 	if (dmgTime > gpGlobals->time)
 		return;
 
-	::FireRadiusDamage2(origin, 5, size * 0.75);
-	dmgTime = gpGlobals->time + RANDOM_FLOAT(0,1);
+	if (FireRadiusDamage2(origin, 5, sv_firesize.value * 0.75))
+		dmgTime = gpGlobals->time + 0.5;
+	else
+		dmgTime = gpGlobals->time + RANDOM_FLOAT(1, 2);
 }
 
-const void CFireVoxel::SpawnParticles(int size)
-{	// Spawn visuals
-	Vector VecflameOrg = origin;
-	VecflameOrg.x += RANDOM_LONG(-size, size);
-	VecflameOrg.y += RANDOM_LONG(-size, size);
-	VecflameOrg.z += RANDOM_LONG(-size,	   0);
+const void CFireVoxel::SpawnParticles()
+{	
+	int size = sv_firesize.value * 0.5; // a little over the size!
+
+	// Spawn visuals
+	Vector VecflameOrg = origin + RANDOM_VECTOR(-size, size);
+	if (UTIL_PointContents(VecflameOrg) == CONTENTS_SOLID)
+	{
+		VecflameOrg = VecflameOrg + Vector(0, 0, sv_firesize.value * 0.33);
+	}
 
 	//if (RANDOM_LONG(0, heat) < 50)
 		//return;
-	/*
+
 	if (heat < 1000)
-		//PLAYBACK_EVENT_FULL(0, NULL, g_sParticleEvent, 0.0, VecflameOrg, g_vecZero, 0.0, 0.0, PE_FIRE, 0, 0, 0);
-		UTIL_DebugPoint(origin, Vector(255, 255, 0));
+		PLAYBACK_EVENT_FULL(0, NULL, g_sParticleEvent, 0.0, VecflameOrg, g_vecZero, 0.0, 0.0, PE_FIRE, 0, 0, 0);
+		//UTIL_DebugPoint(origin, Vector(255, 255, 0));
 	else
 	{
 		heat = V_min(heat, 1250);
 		PLAYBACK_EVENT_FULL(0, NULL, g_sParticleEvent, 0.0, VecflameOrg, g_vecZero, 0.0, 0.0, PE_FIRE, 0, 0, 1);
 	}
-	*/
 }
 
 bool CFireVoxel::CheckFall()

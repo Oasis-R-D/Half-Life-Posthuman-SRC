@@ -47,7 +47,7 @@ cvar_t mp_chattime = {"mp_chattime", "10", FCVAR_SERVER};
 
 cvar_t sv_allowbunnyhopping = {"sv_allowbunnyhopping", "0", FCVAR_SERVER};
 
-cvar_t sv_firesize = {"sv_firesize", "32", FCVAR_SERVER};
+cvar_t sv_firesize = {"sv_firesize", "48", FCVAR_SERVER};
 
 //Macros to make skill cvars easier to define
 #define DECLARE_SKILL_CVARS(name)                 \
