@@ -335,6 +335,7 @@ void CBasePlayerWeapon::ShootGrenade(int type)
 			flMultiplier = 10;
 			maxvel = 1500;
 			time = -1;
+			break;
 		case 2: // FLASH
 			flMultiplier = 9;
 			maxvel = 1400;

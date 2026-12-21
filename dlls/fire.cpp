@@ -273,14 +273,14 @@ void CFireVoxel::Think()
 	if (SpreadVertical())
 	{
 		spreadTime = gpGlobals->time + RANDOM_LONG(4, 10);
-		//heat -= 150;
+		heat -= 140;
 		return;
 	}
 
 	if (SpreadNormal())
 	{
 		spreadTime = gpGlobals->time + RANDOM_LONG(2, 6);
-		//heat -= 150;
+		heat -= 140;
 		return;
 	}
 }
@@ -307,12 +307,12 @@ bool CFireVoxel::CheckWallStick(Vector pos)
 		if (UTIL_PointContents(corner) != CONTENTS_EMPTY)
 		{
 			foundSolid = true;
-			UTIL_DebugPoint(corner, Vector(255, 0, 0));
+			//UTIL_DebugPoint(corner, Vector(255, 0, 0));
 		}
 		else
 		{
 			foundEmpty = true;
-			UTIL_DebugPoint(corner, Vector(0, 255, 0));
+			//UTIL_DebugPoint(corner, Vector(0, 255, 0));
 		}
 		
 		if (foundSolid && foundEmpty)
@@ -320,7 +320,7 @@ bool CFireVoxel::CheckWallStick(Vector pos)
 	}
 
 	if (foundSolid)
-		heat -= 100; // stuck in wall, kill
+		heat -= 100; // suffocate
 
 	return false; // Fall
 }
@@ -349,7 +349,7 @@ bool CFireVoxel::SpreadVertical()
 	if (RNG == 2)
 		return false;
 
-	if (RNG < 2) // only do one or the other this check
+	if (RNG <= 3) // only do one or the other this check
 	{
 		Vector up = origin + Vector(0, 0, sv_firesize.value);
 		if (CheckWallStick(up))
@@ -415,9 +415,7 @@ const void CFireVoxel::SpawnParticles()
 	// Spawn visuals
 	Vector VecflameOrg = origin + RANDOM_VECTOR(-size, size);
 	if (UTIL_PointContents(VecflameOrg) == CONTENTS_SOLID)
-	{
-		VecflameOrg = VecflameOrg + Vector(0, 0, sv_firesize.value * 0.33);
-	}
+		VecflameOrg = VecflameOrg + gpGlobals->v_up * (sv_firesize.value * 0.5);
 
 	//if (RANDOM_LONG(0, heat) < 50)
 		//return;
