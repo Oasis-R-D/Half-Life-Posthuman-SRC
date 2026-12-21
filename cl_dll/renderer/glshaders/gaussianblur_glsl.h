@@ -51,6 +51,12 @@ const char glsl_gaussianblur_fp[] = R"(
 	uniform bool cubemap;
 	uniform int cubemap_layer;
 	
+	uniform bool nightvision;
+	uniform vec3 post_tint;
+	uniform int post_tintscale;
+	uniform ivec2 post_resolution;
+	uniform int post_pixelsize;
+
 	//unused for now
 	//float gaussian(float x, float mean, float stddev) {
 	//	float a = (x - mean) / stddev;
@@ -161,17 +167,17 @@ const char glsl_gaussianblur_fp[] = R"(
 	{
 		vec2 sceneTexCoord = coord;
 
-		//if (pixelation)
-		//{
-		//	vec2 blockSize = u_pixelSize / u_resolution;
-		//	sceneTexCoord = floor(sceneTexCoord / blockSize) * blockSize;
-		//}
+		if (post_pixelsize > 1)
+		{
+			vec2 blockSize = vec2(post_pixelsize) / post_resolution;
+			sceneTexCoord = (floor(sceneTexCoord / blockSize) + 0.5) * blockSize;
+		}
 
 		vec4 sceneTex = texture(tex, sceneTexCoord);
 		float lum = dot(sceneTex.rgb, vec3(0.2126, 0.7152, 0.0722));
 
-		vec3 tint = lum * vec3(1.2, 1.0, 0.6);
-		return mix(sceneTex.rgb, tint, 0);
+		vec3 tint = lum * post_tint;
+		return mix(sceneTex.rgb, tint, post_tintscale);
 	}
 
 	void main()

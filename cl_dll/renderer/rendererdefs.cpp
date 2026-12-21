@@ -850,11 +850,18 @@ static void sample_BindMainFBO()
 	GLContext::BindFramebuffer(GLContext::GetMainFramebuffer());
 	GLContext::SetViewportSize(ScreenWidth, ScreenHeight);
 }
+
 static void sample_DrawFBOBuffer()
 {
 	GLContext::BindShader(gBSPRenderer.m_FilterShader);
+	// TO-DO: move GetUniformLoc to a table!!!!
 	gBSPRenderer.m_FilterShader->SetUniformInt(gBSPRenderer.m_FilterShader->GetUniformLoc("gaussian_pass"), 0);
 	gBSPRenderer.m_FilterShader->SetUniformInt(gBSPRenderer.m_FilterShader->GetUniformLoc("nightvision"), (int)g_iNightVision);
+
+	gBSPRenderer.m_FilterShader->SetUniformInt(gBSPRenderer.m_FilterShader->GetUniformLoc("post_tintscale"), 0);
+	gBSPRenderer.m_FilterShader->SetUniformVec3(gBSPRenderer.m_FilterShader->GetUniformLoc("post_tint"), glm::value_ptr(glm::vec3(1, 1, 1)));
+	gBSPRenderer.m_FilterShader->SetUniformIVec2(gBSPRenderer.m_FilterShader->GetUniformLoc("post_resolution"), glm::value_ptr(glm::ivec2(ScreenWidth, ScreenHeight)));
+	gBSPRenderer.m_FilterShader->SetUniformInt(gBSPRenderer.m_FilterShader->GetUniformLoc("post_pixelsize"), 1);
 
 	GLContext::BindVertexArray(gBSPRenderer.m_pScreenQuadVAO);
 
