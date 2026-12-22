@@ -853,7 +853,9 @@ CGrenade* CGrenade::ShootOffhand(entvars_t* pevOwner, Vector vecStart, Vector ve
 			SET_MODEL(ENT(pGrenade->pev), "models/w_landmine.mdl");
 			pGrenade->pev->health = 5;
 			pGrenade->pev->takedamage = DAMAGE_YES;
+			pGrenade->pev->solid = SOLID_BBOX;
 			UTIL_SetSize(pGrenade->pev, Vector(4, 4, 0), Vector(4, 4, 0));
+			UTIL_SetOrigin(pGrenade->pev, vecStart);
 			pGrenade->pev->dmg = (g_iSkillLevel == SKILL_REALISM) ? 160 : 80;
 			pGrenade->SetTouch(&CGrenade::SlideTouch);
 			pGrenade->SetThink(&CGrenade::LandmineThink);

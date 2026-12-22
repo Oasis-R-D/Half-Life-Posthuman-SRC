@@ -1171,8 +1171,7 @@ void CHGrunt::Spawn()
 	{
 		pev->skin = RANDOM_LONG(0, 1);
 	}
-	m_cAmmoLoaded = m_cClipSize;
-	CTalkMonster::g_talkWaitTime = 0;
+	
 	if (RANDOM_LONG(0, 4) == 4)
 	{
 		switch (RANDOM_LONG(0, 1))
@@ -1188,6 +1187,10 @@ void CHGrunt::Spawn()
 			break;
 		}
 	}
+
+	m_cAmmoLoaded = m_cClipSize;
+	CTalkMonster::g_talkWaitTime = 0;
+	
 	MonsterInit();
 }
 //=========================================================

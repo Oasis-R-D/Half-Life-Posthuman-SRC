@@ -145,10 +145,10 @@ public:
 	bool m_fThrowGrenade;
 	bool m_fStanding;
 	bool m_fFirstEncounter; // only put on the handsign show in the squad's first encounter.
-	bool m_bHelmet = false;
-	bool m_medic = false;
-	bool m_bFuelTank = false;
-	bool m_bHeavyGrunt = false;
+	bool m_bHelmet;
+	bool m_medic;
+	bool m_bFuelTank;
+	bool m_bHeavyGrunt;
 	int m_cClipSize;
 	int m_bFuelTankHealth = 20;
 	int m_voicePitch;

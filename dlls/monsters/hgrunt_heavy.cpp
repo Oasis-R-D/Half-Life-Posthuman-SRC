@@ -33,7 +33,7 @@
 #include "pm_materials.h"
 #include "hgrunt.h"
 #include "physical_bullet.h"
-int g_fGruntHeavyQuestion; // true if an idle grunt asked a question. Cleared when someone answers.
+
 //=========================================================
 // monster-specific DEFINE's
 //=========================================================
@@ -94,7 +94,7 @@ public:
 	bool m_fThrowGrenade;
 	bool m_fStanding;
 	bool m_fFirstEncounter; // only put on the handsign show in the squad's first encounter.
-	bool m_bHelmet = false;
+	bool m_bHelmet;
 	bool m_hasdroppedwpn = false;
 
 	int m_cClipSize;

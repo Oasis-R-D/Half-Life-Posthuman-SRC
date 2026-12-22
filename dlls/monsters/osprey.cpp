@@ -345,6 +345,7 @@ CBaseMonster* COsprey::MakeGrunt(Vector vecSrc)
 				pGrunt->SetBodygroup(TORSO_GROUP, TORSO_GRUNT);
 				pGrunt->pev->weaponmodel = MAKE_STRING("models/h_mp5.mdl");
 				pGrunt->m_bHelmet = true;
+				pGrunt->ClipSize(MP5_MAX_CLIP);
 			break;
 			case 1: // shotgunner
 				pGrunt->pev->weapons = HGRUNT_SHOTGUN;
@@ -360,7 +361,7 @@ CBaseMonster* COsprey::MakeGrunt(Vector vecSrc)
 				}
 				pGrunt->SetBodygroup(TORSO_GROUP, TORSO_SHOTGUN);
 				pGrunt->pev->weaponmodel = MAKE_STRING("models/h_spas.mdl");
-				pGrunt->ClipSize(9);
+				pGrunt->ClipSize(SHOTGUN_MAX_CLIP);
 			break;
 			case 2: // GL
 				pGrunt->pev->weapons = HGRUNT_GRENADELAUNCHER;
@@ -381,7 +382,7 @@ CBaseMonster* COsprey::MakeGrunt(Vector vecSrc)
 				pGrunt->SetBodygroup(HEAD_GROUP, RANDOM_LONG(HEAD_M249_1, HEAD_M249_2));
 				pGrunt->SetBodygroup(TORSO_GROUP, TORSO_M249);
 				pGrunt->pev->weaponmodel = MAKE_STRING("models/h_m249.mdl");
-				pGrunt->ClipSize(200);
+				pGrunt->ClipSize(M249_MAX_CLIP);
 				break;
 			case 4: // M727
 				pGrunt->pev->weapons = HGRUNT_M727;
@@ -397,6 +398,7 @@ CBaseMonster* COsprey::MakeGrunt(Vector vecSrc)
 				pGrunt->SetBodygroup(TORSO_GROUP, TORSO_M249);
 				pGrunt->pev->weaponmodel = MAKE_STRING("models/h_m727.mdl");
 				pGrunt->m_bHelmet = true;
+				pGrunt->ClipSize(M727_MAX_CLIP);
 			break;
 			}
 
