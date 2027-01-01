@@ -415,7 +415,7 @@ const void CFireVoxel::SpawnParticles()
 	// Spawn visuals
 	Vector VecflameOrg = origin + RANDOM_VECTOR(-size, size);
 	if (UTIL_PointContents(VecflameOrg) == CONTENTS_SOLID)
-		VecflameOrg = VecflameOrg + gpGlobals->v_up * (sv_firesize.value * 0.5);
+		VecflameOrg = VecflameOrg + gpGlobals->v_up * (sv_firesize.value * 0.75);
 
 	//if (RANDOM_LONG(0, heat) < 50)
 		//return;
